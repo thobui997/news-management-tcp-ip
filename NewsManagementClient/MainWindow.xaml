@@ -1,11 +1,13 @@
 ﻿<Window
-    x:Class="NewsManagementClient.MainWindow"
+    x:Class="NewsManagement.Client.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:local="clr-namespace:NewsManagementClient"
+    xmlns:local="clr-namespace:NewsManagement.Client"
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:views="clr-namespace:NewsManagement.Client.Views"
+    xmlns:vms="clr-namespace:NewsManagement.Client.ViewModels"
     Title="News Mangement"
     Width="1140"
     Height="700"
@@ -17,6 +19,18 @@
 
     <materialDesign:Card materialDesign:ShadowAssist.Darken="True" Background="{DynamicResource MaterialDesignPaper}">
         <Grid>
+            <Grid.Resources>
+                <DataTemplate DataType="{x:Type vms:CategoryViewModel}">
+                    <views:CategoryView />
+                </DataTemplate>
+                <DataTemplate DataType="{x:Type vms:NewsViewModel}">
+                    <views:NewsViews />
+                </DataTemplate>
+                <DataTemplate DataType="{x:Type vms:ArchiveViewModel}">
+                    <views:ArchiveView />
+                </DataTemplate>
+            </Grid.Resources>
+
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="190" />
                 <ColumnDefinition Width="*" />
@@ -39,13 +53,25 @@
                     </WrapPanel>
 
                     <Button
+                        Command="{Binding ShowCategoryCommand}"
                         Width="Auto"
                         Height="35"
                         Margin="0,0,0,15"
                         materialDesign:ButtonAssist.CornerRadius="6"
                         materialDesign:RippleAssist.Feedback="White"
-                        Foreground="White"
-                        Style="{StaticResource MaterialDesignFlatButton}">
+                        Foreground="White">
+
+                        <Button.Style>
+                            <Style BasedOn="{StaticResource MaterialDesignFlatButton}" TargetType="Button">
+                                <Setter Property="Background" Value="Transparent" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedMenu}" Value="Category">
+                                        <Setter Property="Background" Value="#3d3d52" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+
                         <WrapPanel Width="120">
                             <materialDesign:PackIcon
                                 Margin="0,0,20,0"
@@ -56,13 +82,25 @@
                     </Button>
 
                     <Button
+                        Command="{Binding ShowNewsCommand}"
                         Width="Auto"
                         Height="35"
                         Margin="0,0,0,15"
                         materialDesign:ButtonAssist.CornerRadius="6"
                         materialDesign:RippleAssist.Feedback="White"
-                        Foreground="White"
-                        Style="{StaticResource MaterialDesignFlatButton}">
+                        Foreground="White">
+
+                        <Button.Style>
+                            <Style BasedOn="{StaticResource MaterialDesignFlatButton}" TargetType="Button">
+                                <Setter Property="Background" Value="Transparent" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedMenu}" Value="News">
+                                        <Setter Property="Background" Value="#3d3d52" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+
                         <WrapPanel Width="120">
                             <materialDesign:PackIcon
                                 Margin="0,0,20,0"
@@ -73,13 +111,25 @@
                     </Button>
 
                     <Button
+                        Command="{Binding ShowArchiveCommand}"
                         Width="Auto"
                         Height="35"
                         Margin="0,0,0,15"
                         materialDesign:ButtonAssist.CornerRadius="6"
                         materialDesign:RippleAssist.Feedback="White"
-                        Foreground="White"
-                        Style="{StaticResource MaterialDesignFlatButton}">
+                        Foreground="White">
+
+                        <Button.Style>
+                            <Style BasedOn="{StaticResource MaterialDesignFlatButton}" TargetType="Button">
+                                <Setter Property="Background" Value="Transparent" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedMenu}" Value="Archive">
+                                        <Setter Property="Background" Value="#3d3d52" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+
                         <WrapPanel Width="120">
                             <materialDesign:PackIcon
                                 Margin="0,0,20,0"
@@ -135,6 +185,13 @@
                     </StackPanel>
 
                 </materialDesign:ColorZone>
+
+                <ScrollViewer
+                    Grid.Row="1"
+                    Margin="24"
+                    VerticalScrollBarVisibility="Auto">
+                    <ContentControl Content="{Binding CurrentViewModel}" />
+                </ScrollViewer>
             </Grid>
 
         </Grid>
