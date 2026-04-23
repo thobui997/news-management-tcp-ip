@@ -53,12 +53,12 @@
                     </WrapPanel>
 
                     <Button
-                        Command="{Binding ShowCategoryCommand}"
                         Width="Auto"
                         Height="35"
                         Margin="0,0,0,15"
                         materialDesign:ButtonAssist.CornerRadius="6"
                         materialDesign:RippleAssist.Feedback="White"
+                        Command="{Binding ShowCategoryCommand}"
                         Foreground="White">
 
                         <Button.Style>
@@ -82,12 +82,12 @@
                     </Button>
 
                     <Button
-                        Command="{Binding ShowNewsCommand}"
                         Width="Auto"
                         Height="35"
                         Margin="0,0,0,15"
                         materialDesign:ButtonAssist.CornerRadius="6"
                         materialDesign:RippleAssist.Feedback="White"
+                        Command="{Binding ShowNewsCommand}"
                         Foreground="White">
 
                         <Button.Style>
@@ -111,12 +111,12 @@
                     </Button>
 
                     <Button
-                        Command="{Binding ShowArchiveCommand}"
                         Width="Auto"
                         Height="35"
                         Margin="0,0,0,15"
                         materialDesign:ButtonAssist.CornerRadius="6"
                         materialDesign:RippleAssist.Feedback="White"
+                        Command="{Binding ShowArchiveCommand}"
                         Foreground="White">
 
                         <Button.Style>
