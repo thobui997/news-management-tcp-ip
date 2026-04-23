@@ -37,6 +37,8 @@ namespace NewsManagement.Server.Handlers
                         "DELETE_CATEGORY" => HandleDeleteCategory(message.Payload),
                         "GET_NEWS" => HandleGetNews(),
                         "DELETE_NEWS" => HandleDeleteNews(message.Payload),
+                        "GET_ARCHIVED_CATEGORIES" => HandleGetArchivedCategories(),
+                        "GET_ARCHIVED_NEWS" => HandleGetArchivedNews(),
                         _ => new Message { Action = "ERROR", Payload = "Unknown action" }
                     };
 
@@ -79,6 +81,18 @@ namespace NewsManagement.Server.Handlers
                 return new Message { Action = "DELETE_OK" };
             }
             return new Message { Action = "ERROR", Payload = "Invalid id" };
+        }
+
+        private Message HandleGetArchivedCategories()
+        {
+            var data = _categoryRepo.GetDeletedAll();
+            return new Message { Action = "ARCHIVED_CATEGORIES_RESULT", Payload = JsonSerializer.Serialize(data) };
+        }
+
+        private Message HandleGetArchivedNews()
+        {
+            var data = _newsRepo.GetDeletedAll();
+            return new Message { Action = "ARCHIVED_NEWS_RESULT", Payload = JsonSerializer.Serialize(data) };
         }
     }
 }

@@ -1,27 +1,36 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using NewsManagement.Client.Models;
+using NewsManagement.Client.Services;
 using System.Collections.ObjectModel;
 
 namespace NewsManagement.Client.ViewModels
 {
     public partial class CategoryViewModel : ObservableRecipient, IPageViewModel
     {
+        private readonly ServerService _server;
+
         [ObservableProperty]
-        private ObservableCollection<Category> _categories = new()
+        private ObservableCollection<Category> _categories = [];
+
+        public CategoryViewModel(ServerService server)
         {
-            new Category { Id = 1, Name = "Thời sự", Description = "Tin tức thời sự trong nước và quốc tế", CreatedAt = new DateTime(2024, 1, 10) },
-            new Category { Id = 2, Name = "Kinh tế", Description = "Tin tức kinh tế, tài chính, thị trường", CreatedAt = new DateTime(2024, 2, 5) },
-            new Category { Id = 3, Name = "Thể thao", Description = "Tin tức thể thao trong và ngoài nước", CreatedAt = new DateTime(2024, 3, 1) },
-            new Category { Id = 4, Name = "Công nghệ", Description = "Tin tức công nghệ, khoa học kỹ thuật", CreatedAt = new DateTime(2024, 4, 15) },
-            new Category { Id = 5, Name = "Giải trí", Description = "Tin tức giải trí, âm nhạc, điện ảnh", CreatedAt = new DateTime(2024, 5, 20) },
-        };
+            _server = server;
+            _ = LoadAsync();
+        }
+
+        private async Task LoadAsync()
+        {
+            var data = await _server.GetCategoriesAsync();
+            Categories = new ObservableCollection<Category>(data);
+        }
 
         [RelayCommand]
-        private void DeleteCategory(Category category)
+        private async Task DeleteCategory(Category category)
         {
-            if (category is not null)
-                Categories.Remove(category);
+            if (category is null) return;
+            await _server.DeleteCategoryAsync(category.Id);
+            Categories.Remove(category);
         }
     }
 }

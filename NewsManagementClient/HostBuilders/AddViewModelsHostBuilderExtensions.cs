@@ -11,6 +11,8 @@ namespace NewsManagement.Client.HostBuilders
         {
             hostBuilder.ConfigureServices(services =>
             {
+                services.AddSingleton<ServerService>();
+
                 services.AddTransient<CategoryViewModel>();
                 services.AddSingleton<Func<CategoryViewModel>>((s) => () => s.GetRequiredService<CategoryViewModel>());
                 services.AddSingleton<NavigationService<CategoryViewModel>>();
