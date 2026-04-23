@@ -1,12 +1,96 @@
-﻿<UserControl x:Class="NewsManagement.Client.Views.NewsViews"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:NewsManagement.Client.Views"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-        <TextBlock>News View</TextBlock>
-    </Grid>
+﻿<UserControl
+    x:Class="NewsManagement.Client.Views.NewsViews"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:NewsManagement.Client.Views"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="600"
+    d:DesignWidth="900"
+    mc:Ignorable="d">
+    <StackPanel>
+        <TextBlock
+            FontSize="24"
+            FontWeight="SemiBold"
+            Text="Tin tức" />
+        <TextBlock
+            Margin="0,4,0,24"
+            FontSize="16"
+            Foreground="#9c9cb2"
+            Text="Quản lý tin tức" />
+
+        <DataGrid
+            AutoGenerateColumns="False"
+            CanUserAddRows="False"
+            CanUserDeleteRows="False"
+            IsReadOnly="True"
+            ItemsSource="{Binding NewsList}"
+            Style="{StaticResource MaterialDesignDataGrid}">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn
+                    Width="60"
+                    Binding="{Binding Id}"
+                    Header="ID" />
+
+                <DataGridTextColumn
+                    Width="160"
+                    Binding="{Binding Title}"
+                    Header="Tiêu đề" />
+
+                <DataGridTemplateColumn Width="*" Header="Nội dung">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Text="{Binding Body}"
+                                TextTrimming="CharacterEllipsis"
+                                ToolTip="{Binding Body}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Width="180" Header="Ảnh (URL)">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Foreground="#5c6bc0"
+                                Text="{Binding ImageLink}"
+                                TextTrimming="CharacterEllipsis"
+                                ToolTip="{Binding ImageLink}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn
+                    Width="110"
+                    Binding="{Binding Category.Name}"
+                    Header="Thể loại" />
+
+                <DataGridTemplateColumn Width="80" Header="Thao tác">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button
+                                Width="32"
+                                Height="32"
+                                Padding="0"
+                                HorizontalAlignment="Center"
+                                Command="{Binding DataContext.DeleteNewsCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                CommandParameter="{Binding}"
+                                Style="{StaticResource MaterialDesignIconButton}"
+                                ToolTip="Xóa tin tức">
+                                <materialDesign:PackIcon
+                                    Width="18"
+                                    Height="18"
+                                    Foreground="#e53935"
+                                    Kind="Delete" />
+                            </Button>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </StackPanel>
 </UserControl>
