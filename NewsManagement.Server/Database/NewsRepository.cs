@@ -17,22 +17,32 @@ namespace NewsManagement.Server.Database
               SELECT n.id, n.title, n.body, n.image_link,
                      c.id AS cat_id, c.name AS cat_name
               FROM news n
-              LEFT JOIN categories c ON n.category_id = c.id
+              LEFT JOIN categories c ON n.category_id = c.id AND c.is_deleted = 0
               WHERE n.is_deleted = 0", conn);
             using var reader = cmd.ExecuteReader();
             while (reader.Read())
-                list.Add(new News
+            {
+                var newsItem = new News
                 {
-                    Id = reader.GetInt32("id"),
-                    Title = reader.GetString("title"),
-                    Body = reader.GetString("body"),
-                    ImageLink = reader.GetString("image_link"),
-                    Category = new Category
+                    Id = reader.GetInt32(reader.GetOrdinal("id")),
+                    Title = reader.GetString(reader.GetOrdinal("title")),
+                    Body = reader.GetString(reader.GetOrdinal("body")),
+                    ImageLink = reader.GetString(reader.GetOrdinal("image_link"))
+                };
+
+                int catIdOrdinal = reader.GetOrdinal("cat_id");
+                if (!reader.IsDBNull(catIdOrdinal))
+                {
+                    newsItem.Category = new Category
                     {
-                        Id = reader.GetInt32("cat_id"),
-                        Name = reader.GetString("cat_name")
-                    }
-                });
+                        Id = reader.GetInt32(catIdOrdinal),
+                        Name = reader.GetString(reader.GetOrdinal("cat_name"))
+                    };
+                }
+
+                list.Add(newsItem);
+            }
+
             return list;
         }
 
